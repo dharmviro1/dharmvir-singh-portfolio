@@ -1,0 +1,639 @@
+ /* --- 0. Global & Design System Setup --- */
+:root {
+    --color-primary: #00FFFF; /* Neon Cyan */
+    --color-secondary: #FF0077; /* Magenta */
+    --color-background: #0A0A1A; /* Deep Blue/Black */
+    --color-text: #EAEAEA;
+    --color-subtext: #A0A0B0;
+    --padding-base: 30px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Fira Code', monospace;
+    background-color: var(--color-background);
+    color: var(--color-text);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Base styles for a 12-column grid system */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--padding-base);
+    display: grid;
+    /* Strict 12-column grid for alignment where needed */
+    grid-template-columns: repeat(12, 1fr); 
+    gap: 30px;
+}
+
+.section {
+    padding: 80px 0;
+    position: relative;
+    /* Subtle digital/grid background texture for non-hero sections */
+    background-image: radial-gradient(circle at center, rgba(0, 255, 255, 0.05) 1px, transparent 0),
+                      linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1));
+    background-size: 50px 50px; /* Size of the grid cells */
+}
+
+/* Horizontal Divider with Glow */
+.section-divider {
+    border: none;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--color-primary) 50%, transparent);
+    box-shadow: 0 0 10px var(--color-primary);
+    margin: 0;
+}
+
+h1, h2, h3, h4 {
+    font-weight: 700;
+    color: var(--color-primary);
+    margin-bottom: 10px;
+}
+
+.section-header {
+    grid-column: 1 / -1;
+    font-size: 1.2rem;
+    color: var(--color-secondary);
+    margin-bottom: 40px;
+    text-transform: uppercase;
+}
+
+a {
+    color: var(--color-primary);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: var(--color-secondary);
+}
+
+/* --- 1. Hero Section --- */
+
+#hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding-top: 0; /* Remove top padding for full screen */
+}
+
+/* Animated Neural Network Background Placeholder */
+#hero-bg-animation {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    background-color: var(--color-background);
+    /* Subtle, dark, slow-moving effect using pseudo-elements or a gif/video asset */
+    background-image: radial-gradient(circle at center, rgba(0, 255, 255, 0.1) 1px, transparent 2px),
+                      radial-gradient(circle at center, rgba(0, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 500px 500px;
+    opacity: 0.5;
+    animation: subtle-move 30s linear infinite;
+}
+
+@keyframes subtle-move {
+    0% { background-position: 0 0; }
+    100% { background-position: 500px 500px; }
+}
+
+
+.hero-grid {
+    position: relative;
+    z-index: 10;
+    grid-template-columns: repeat(12, 1fr);
+    align-items: center;
+}
+
+.hero-content {
+    grid-column: 1 / 7; /* Left side content */
+    padding-right: 30px;
+}
+
+.intro-line {
+    font-size: 1.2rem;
+    color: var(--color-subtext);
+    display: block;
+    margin-bottom: 5px;
+}
+
+.main-heading {
+    font-size: 4rem;
+    color: var(--color-text);
+    text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+    line-height: 1.1;
+    margin-bottom: 20px;
+}
+
+.animated-subheading {
+    min-height: 1.5em; /* Prevent layout shift during typing animation */
+    font-size: 1.7rem;
+    color: var(--color-primary);
+    text-shadow: 0 0 5px rgba(0, 255, 255, 0.7);
+    margin-bottom: 30px;
+}
+
+/* Hero Photo & Glow */
+.hero-photo-container {
+    grid-column: 7 / 13; /* Right side image */
+    display: flex;
+    justify-content: center;
+    position: relative;
+}
+
+.hero-photo-glow-effect {
+    width: 400px; /* Placeholder size */
+    height: 450px;
+    border-radius: 8px;
+    background: url('./dharmvir-singh-headshot.jpg') center/cover; /* Placeholder for uploaded image */
+    box-shadow: 
+        0 0 5px var(--color-primary),
+        0 0 20px var(--color-primary); /* Faint glow effect */
+    transition: transform 0.3s ease;
+}
+
+.actual-hero-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px; /* Matches the container's border-radius */
+}
+
+.hero-photo-glow-effect:hover {
+    transform: scale(1.05);
+}
+
+/* CTA Button - Pill Shaped with Pulsating Glow */
+.cta-button {
+    display: inline-block;
+    padding: 12px 30px;
+    border: 2px solid var(--color-primary);
+    border-radius: 50px;
+    background: transparent;
+    color: var(--color-primary);
+    font-weight: 700;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+    position: relative;
+    overflow: hidden;
+}
+
+.pulsating-glow-btn {
+    animation: pulse-glow 2s infinite alternate;
+}
+
+@keyframes pulse-glow {
+    from {
+        box-shadow: 0 0 5px var(--color-primary), 0 0 15px rgba(0, 255, 255, 0.5);
+    }
+    to {
+        box-shadow: 0 0 10px var(--color-primary), 0 0 30px rgba(0, 255, 255, 0.9);
+    }
+}
+
+.cta-button:hover {
+    background-color: rgba(0, 255, 255, 0.1);
+}
+
+/* Scroll Indicator */
+.scroll-indicator {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1.5rem;
+    color: var(--color-primary);
+    animation: bounce 1.5s infinite;
+    text-shadow: 0 0 10px rgba(0, 255, 255, 0.8);
+    z-index: 10;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+    }
+    40% {
+        transform: translateY(-10px);
+    }
+    60% {
+        transform: translateY(-5px);
+    }
+}
+
+/* --- 2. Profile & Expertise --- */
+.profile-grid {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* Two-column layout */
+    gap: 60px;
+}
+
+.profile-text-fadein {
+    /* Placeholder for JS fade-in animation on scroll */
+    opacity: 0; 
+    transform: translateY(20px);
+    transition: opacity 1s ease-out, transform 1s ease-out;
+}
+
+.profile-text-fadein p {
+    margin-bottom: 15px;
+    color: var(--color-subtext);
+}
+
+.expertise-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+/* Glassmorphism Card for Skills */
+.glass-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(0, 255, 255, 0.2);
+    padding: 20px;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    cursor: default;
+    box-shadow: 0 0 5px rgba(0, 255, 255, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.glass-card:hover {
+    border: 1px solid var(--color-primary);
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.7); /* Brighter glow on hover */
+    transform: translateY(-5px);
+}
+
+.glass-card .icon {
+    font-size: 2rem;
+    margin-bottom: 10px;
+    color: var(--color-primary);
+    text-shadow: 0 0 10px var(--color-primary);
+    transition: transform 0.3s ease;
+}
+
+.glass-card:hover .icon {
+    transform: scale(1.1) rotate(5deg); /* Subtle icon animation */
+}
+
+/* --- 3. Work Experience (Timeline) --- */
+
+.timeline-container {
+    grid-column: 1 / -1;
+    position: relative;
+    padding: 0 20px;
+}
+
+/* Vertical Timeline Line with Glow */
+.timeline-line {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background-color: rgba(0, 255, 255, 0.2);
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+    transform: translateX(-50%);
+    /* Placeholder for JS drawing animation */
+    height: 0; 
+    animation: draw-line 3s forwards;
+}
+
+.timeline-item {
+    display: flex;
+    justify-content: flex-start;
+    position: relative;
+    margin-bottom: 60px;
+}
+
+.timeline-dot {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background-color: var(--color-primary);
+    border: 3px solid var(--color-background);
+    box-shadow: 0 0 10px var(--color-primary);
+    z-index: 20;
+    top: 5px;
+    transition: all 0.5s ease;
+}
+
+.left-aligned {
+    justify-content: flex-start;
+}
+.left-aligned .timeline-card {
+    margin-right: 50%;
+    margin-left: 0;
+    text-align: right;
+    border-left: none;
+    border-right: 2px solid var(--color-primary);
+}
+.left-aligned .timeline-dot {
+    right: 50%;
+    transform: translateX(calc(50% + 1px));
+}
+
+.right-aligned {
+    justify-content: flex-end;
+}
+.right-aligned .timeline-card {
+    margin-left: 50%;
+    margin-right: 0;
+    text-align: left;
+    border-right: none;
+    border-left: 2px solid var(--color-primary);
+}
+.right-aligned .timeline-dot {
+    left: 50%;
+    transform: translateX(calc(-50% - 1px));
+}
+
+
+.timeline-card {
+    width: 45%;
+    padding: 20px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.03);
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.2);
+    transition: all 0.5s ease;
+    opacity: 0; /* Initial state for JS fade-slide animation */
+    transform: scale(0.9);
+}
+
+.timeline-card h4 {
+    color: var(--color-text);
+    margin-top: 5px;
+}
+
+.timeline-card .dates {
+    color: var(--color-secondary);
+    font-style: italic;
+    margin-bottom: 15px;
+}
+
+.timeline-card ul {
+    list-style-type: '⚡ '; /* Custom list style for AI theme */
+    padding-left: 20px;
+    color: var(--color-subtext);
+}
+
+.timeline-card li {
+    margin-bottom: 8px;
+}
+
+.logo-placeholder {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    text-transform: uppercase;
+    text-shadow: 0 0 5px var(--color-primary);
+    margin-bottom: 5px;
+}
+
+/* --- 4. Impact & Achievements --- */
+.impact-grid {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.impact-card {
+    text-align: center;
+    padding: 30px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(0, 255, 255, 0.1);
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.impact-card:hover {
+    background: rgba(0, 255, 255, 0.05);
+    border: 1px solid var(--color-primary);
+    box-shadow: 0 0 25px rgba(0, 255, 255, 0.5);
+    transform: translateY(-10px);
+}
+
+.impact-visual {
+    font-size: 3rem;
+    line-height: 1;
+    margin-bottom: 10px;
+    color: var(--color-primary);
+}
+
+.impact-headline {
+    font-size: 1.5rem;
+    color: var(--color-text);
+    margin-bottom: 5px;
+}
+
+.impact-subtext {
+    color: var(--color-subtext);
+    font-size: 0.9rem;
+}
+
+
+/* --- 5. Education & Certificates --- */
+.education-grid {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 60px;
+}
+
+.education-column h4, .certificates-column h4 {
+    color: var(--color-secondary);
+    margin-bottom: 30px;
+    text-transform: uppercase;
+    font-size: 1rem;
+}
+
+.education-entry, .certificate-entry {
+    margin-bottom: 25px;
+    padding-left: 10px;
+    border-left: 3px solid var(--color-secondary);
+}
+
+.education-entry strong {
+    color: var(--color-text);
+    display: block;
+    margin-top: 5px;
+}
+
+.education-entry .dates {
+    color: var(--color-subtext);
+    font-size: 0.9rem;
+}
+
+.certificate-entry {
+    display: flex;
+    align-items: flex-start;
+}
+
+.certificate-entry .icon {
+    font-size: 1.5rem;
+    color: var(--color-primary);
+    margin-right: 15px;
+    text-shadow: 0 0 5px var(--color-primary);
+    line-height: 1;
+}
+
+/* --- 6. Contact & CTA --- */
+
+#contact .contact-content {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.contact-main-message {
+    font-size: 2rem;
+    max-width: 800px;
+    margin-bottom: 15px;
+}
+
+.contact-subtext {
+    color: var(--color-subtext);
+    margin-bottom: 40px;
+    max-width: 600px;
+}
+
+.contact-links-row {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.glowing-link {
+    display: flex;
+    align-items: center;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+
+.glowing-link:hover {
+    background-color: rgba(0, 255, 255, 0.1);
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+    transform: translateY(-2px);
+}
+
+.glowing-link .icon {
+    font-size: 1.2rem;
+    margin-right: 8px;
+    text-shadow: 0 0 5px var(--color-primary);
+}
+
+.large-cta {
+    font-size: 1.2rem;
+    padding: 15px 40px;
+}
+
+/* --- Footer --- */
+footer {
+    padding: 20px 0;
+    text-align: center;
+    border-top: 1px solid rgba(0, 255, 255, 0.1);
+}
+
+footer p {
+    color: var(--color-subtext);
+    font-size: 0.8rem;
+    grid-column: 1 / -1;
+}
+
+/* --- Responsiveness (Media Queries) --- */
+
+@media (max-width: 1000px) {
+    .hero-content {
+        grid-column: 1 / 13;
+        padding-right: 0;
+        text-align: center;
+    }
+    .hero-photo-container {
+        display: none; /* Hide photo on medium screens to focus on content */
+    }
+    .main-heading {
+        font-size: 3rem;
+    }
+    .animated-subheading {
+        font-size: 1.5rem;
+    }
+    .profile-grid, .education-grid {
+        grid-template-columns: 1fr; /* Stack columns */
+        gap: 40px;
+    }
+    .expertise-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    .impact-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .timeline-container {
+        padding: 0 10px;
+    }
+    .timeline-line {
+        left: 30px; /* Move line to the left */
+        transform: none;
+    }
+    .timeline-item {
+        justify-content: flex-end; /* All cards on the right */
+        margin-left: 30px;
+    }
+    .timeline-dot {
+        left: 30px;
+        right: auto;
+        transform: translateX(-50%);
+    }
+    .left-aligned .timeline-card, .right-aligned .timeline-card {
+        margin-left: 20px;
+        margin-right: 0;
+        width: calc(100% - 30px);
+        text-align: left;
+        border-right: none;
+        border-left: 2px solid var(--color-primary);
+    }
+}
+
+@media (max-width: 600px) {
+    .main-heading {
+        font-size: 2.5rem;
+    }
+    .animated-subheading {
+        font-size: 1.2rem;
+    }
+    .section {
+        padding: 60px 0;
+    }
+    .impact-grid, .expertise-grid {
+        grid-template-columns: 1fr; /* Stack all cards */
+    }
+    .contact-links-row {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
